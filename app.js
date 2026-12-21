@@ -92,13 +92,12 @@
       return wrap.animate([{ transform: cur === 'none' ? 'none' : cur }, { transform: `translate(${tx_}px, ${ty_}px) scale(${s})` }], { duration: 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
     };
     const f1 = fly(txIm, $('b', txIm), $('.hero__im b'));
-    const f2 = fly(txWas, $('span', txWas), $('.hero__was span'));
-    txWas.animate([{ opacity: .45 }, { opacity: .7 }], { duration: 1000, fill: 'forwards' });
+    txWas.animate([{ opacity: .45, transform: 'translateY(-6px) scale(.94)' }, { opacity: 0, transform: 'translateY(-30px) scale(.9)' }], { duration: 500, easing: 'ease-in', fill: 'forwards' });
     await wait(250);
     hero.classList.remove('is-entered'); void hero.offsetWidth; hero.classList.add('is-entered');
     txDark.animate([{ opacity: .92 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
     txRed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
-    await Promise.all([f1.finished, f2.finished]);
+    await f1.finished;
     await wait(120);
     hero.classList.remove('is-flying');
     const out = tx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });

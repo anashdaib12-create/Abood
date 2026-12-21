@@ -165,9 +165,11 @@ html[data-mode="mafia"] .hero__creator, html[data-mode="creator"] .hero__mafia {
 .hero__cta p { margin: 0; font: italic 400 clamp(20px, 1.8vw, 26px)/1.2 var(--f-serif); }
 .hero__back { margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 12px/1 var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .hero__back:hover { color: var(--ink); }
-.hero.is-flying .hero__was, .hero.is-flying .hero__im b { visibility: hidden; }
-html[data-mode="mafia"] .hero.is-entered .hero__mcopy > :nth-child(n+3) { animation: rise 1s var(--ease) both .5s; }
-html[data-mode="mafia"] .hero.is-entered .hero__mcopy > :nth-child(4) { animation-delay: .65s; }
+.hero.is-flying .hero__im b { visibility: hidden; }
+.hero.is-flying .hero__i { opacity: 0; }
+.hero__i { display: block; transition: opacity .8s ease .2s; }
+html[data-mode="mafia"] .hero.is-entered .hero__mcopy > :nth-child(n+2) { animation: rise 1s var(--ease) both .5s; }
+html[data-mode="mafia"] .hero.is-entered .hero__mcopy > :nth-child(3) { animation-delay: .65s; }
 html[data-mode="mafia"] .hero.is-entered .hero__huge { animation: huge 2s var(--ease) both .2s; }
 @keyframes huge { from { opacity: 0; letter-spacing: .2em; } }
 html[data-mode="mafia"] .hero.is-entered .hero__mask { animation: maskIn 1.6s var(--ease) both; }
