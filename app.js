@@ -94,7 +94,6 @@
     const f1 = fly(txIm, $('b', txIm), $('.hero__im b'));
     const f2 = fly(txWas, $('span', txWas), $('.hero__was span'));
     txWas.animate([{ opacity: .45 }, { opacity: .7 }], { duration: 1000, fill: 'forwards' });
-    const txI = $('.tx__i', txIm); txI.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
     await wait(250);
     hero.classList.remove('is-entered'); void hero.offsetWidth; hero.classList.add('is-entered');
     txDark.animate([{ opacity: .92 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
@@ -104,7 +103,7 @@
     hero.classList.remove('is-flying');
     const out = tx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
     await out.finished;
-    [tx, txDark, txRed, txWas, txIm, txI].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    [tx, txDark, txRed, txWas, txIm].forEach(el => el.getAnimations().forEach(a => a.cancel()));
     marks.forEach(p => p.getAnimations().forEach(a => a.cancel()));
     tx.classList.remove('is-on'); root.classList.remove('is-locked');
     busy = false;
@@ -205,6 +204,14 @@
   $('[data-vp-close]').addEventListener('click', closeVideo);
   vp.addEventListener('click', e => { if (e.target === vp) closeVideo(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !vp.hidden) closeVideo(); });
+
+  /* ---------------- brand campaigns: the real ads play silently while on screen; Watch opens them with sound ---------------- */
+  const adIO = new IntersectionObserver(es => es.forEach(en => {
+    const v = en.target;
+    if (en.isIntersecting && !reduce) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .35 });
+  $$('[data-ad-video]').forEach(v => adIO.observe(v));
+  $$('[data-ad-full]').forEach(b => b.addEventListener('click', () => { $$('[data-ad-video]').forEach(v => v.pause()); openVideo(b.dataset.adFull, b); }));
 
   /* ---------------- THE GAME: five cards, one Mafia ---------------- */
   const cardsBox = $('[data-cards]'), msg = $('[data-msg]'), game = $('[data-game]');
